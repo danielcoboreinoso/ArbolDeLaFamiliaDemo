@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Árbol Genealógico Familiar — Demo</title>
+  <meta name="description" content="Demo interactiva de un árbol genealógico familiar: explora generaciones, fichas y relaciones.">
+  <link rel="stylesheet" href="./assets/css/site-skin.css">
+  <link rel="stylesheet" href="./assets/css/arbol-genealogico.css">
+  <style>
+    .agf-subtitle { margin: -8px 0 18px; color: #5f6f64; font-size: 0.98rem; }
+    .agf-demo-footer { max-width: 1100px; margin: 18px auto 0; padding: 0 8px 24px; color: #6a7a70; font-size: 0.9rem; text-align: center; }
+    .agf-demo-footer strong { color: #2f5f45; }
+  </style>
+</head>
+<body>
+  <div class="agf-app" data-agf-app>
+    <div class="agf-surface">
+      <h2 class="agf-title">Árbol Genealógico Familiar</h2>
+      <p class="agf-subtitle">Demo interactiva · haz clic en una persona para ver su ficha</p>
+
+      <div class="agf-toolbar" data-agf-toolbar>
+        <div class="agf-toolbar-group" role="group" aria-label="Controles del árbol">
+          <button type="button" class="agf-tool" data-agf-zoom-in aria-label="Acercar" title="Acercar">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="agf-tool" data-agf-zoom-out aria-label="Alejar" title="Alejar">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>
+          </button>
+          <button type="button" class="agf-tool" data-agf-reset aria-label="Restablecer vista" title="Restablecer vista">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <span class="agf-zoom-value" data-agf-zoom-value>100%</span>
+          <button type="button" class="agf-print" data-agf-print aria-label="Imprimir o guardar en PDF" title="Imprimir o guardar en PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <span class="agf-print-text">Imprimir / PDF</span>
+          </button>
+        </div>
+        <span class="agf-hint">Arrastra para moverte · Ctrl + rueda para zoom</span>
+      </div>
+
+      <div class="agf-viewport" data-agf-viewport>
+        <div class="agf-canvas" data-agf-canvas data-width="1100" data-height="970"
+          style="width:1100px;height:970px">
+
+          <svg class="agf-links" width="1100" height="970" viewBox="0 0 1100 970" aria-hidden="true" focusable="false">
+            <!-- Unión generación 0: Carmen + Antonio -->
+            <g class="agf-union">
+              <line class="agf-union-line" x1="528" y1="136" x2="572" y2="136"></line>
+              <circle class="agf-union-dot" cx="550" cy="136" r="4"><title>Casados</title></circle>
+            </g>
+            <!-- Unión generación 1: Laura + Javier -->
+            <g class="agf-union">
+              <line class="agf-union-line" x1="320" y1="446" x2="364" y2="446"></line>
+              <circle class="agf-union-dot" cx="342" cy="446" r="4"><title>Casados</title></circle>
+            </g>
+
+            <!-- Ramas: gen 0 -> gen 1 (Laura/Javier y Pedro) -->
+            <path class="agf-branch-line" d="M 550 140 L 550 260 L 342 260 L 342 390"></path>
+            <path class="agf-branch-line" d="M 550 260 L 820 260 L 820 390"></path>
+            <!-- Ramas: gen 1 -> gen 2 (Lucía y Marcos) -->
+            <path class="agf-branch-line" d="M 342 450 L 342 570 L 220 570 L 220 700"></path>
+            <path class="agf-branch-line" d="M 342 570 L 484 570 L 484 700"></path>
+          </svg>
+
+          <!-- Gen 0 -->
+          <button type="button" class="agf-card agf-card--deceased"
+            style="left:328px;top:80px"
+            data-agf-person='{"name":"Carmen López","initials":"CL","photo":"","birth":"12 de marzo de 1942","death":"8 de enero de 2020","bio":"Maestra y amante de la jardinería. Siempre reunió a la familia alrededor de la mesa los domingos.","parents":[],"partner":"Antonio García","partnerStatus":"Casados"}'
+            aria-haspopup="dialog" aria-label="Ver ficha de Carmen López">
+            <span class="agf-card-photo"><span class="agf-card-initials">CL</span></span>
+            <span class="agf-card-name">Carmen López</span>
+            <span class="agf-card-dates">1942 – 2020</span>
+            <span class="agf-card-open" aria-hidden="true">Ver ficha</span>
+          </button>
+
+          <button type="button" class="agf-card"
+            style="left:572px;top:80px"
+            data-agf-person='{"name":"Antonio García","initials":"AG","photo":"","birth":"5 de julio de 1940","death":"","bio":"Carpintero jubilado, aficionado a la fotografía y a contar historias de la familia.","parents":[],"partner":"Carmen López","partnerStatus":"Casados"}'
+            aria-haspopup="dialog" aria-label="Ver ficha de Antonio García">
+            <span class="agf-card-photo"><span class="agf-card-initials">AG</span></span>
+            <span class="agf-card-name">Antonio García</span>
+            <span class="agf-card-dates">Nac. 1940</span>
+            <span class="agf-card-open" aria-hidden="true">Ver ficha</span>
+          </button>
+
+          <!-- Gen 1 -->
+          <button type="button" class="agf-card"
+            style="left:120px;top:390px"
+            data-agf-person='{"name":"Laura García López","initials":"LG","photo":"","birth":"18 de noviembre de 1968","death":"","bio":"Arquitecta. Le encanta viajar y conservar las recetas de la abuela Carmen.","parents":["Carmen López","Antonio García"],"partner":"Javier Ruiz","partnerStatus":"Casados"}'
+            aria-haspopup="dialog" aria-label="Ver ficha de Laura García López">
+            <span class="agf-card-photo"><span class="agf-card-initials">LG</span></span>
+            <span class="agf-card-name">Laura García López</span>
+            <span class="agf-card-dates">Nac. 1968</span>
+            <span class="agf-card-open" aria-hidden="true">Ver ficha</span>
+          </button>
+
+          <button type="button" class="agf-card"
+            style="left:364px;top:390px"
+            data-agf-person='{"name":"Javier Ruiz","initials":"JR","photo":"","birth":"2 de febrero de 1967","death":"","bio":"Médico de familia y aficionado al ciclismo.","parents":[],"partner":"Laura García López","partnerStatus":"Casados"}'
+            aria-haspopup="dialog" aria-label="Ver ficha de Javier Ruiz">
+            <span class="agf-card-photo"><span class="agf-card-initials">JR</span></span>
+            <span class="agf-card-name">Javier Ruiz</span>
+            <span class="agf-card-dates">Nac. 1967</span>
+            <span class="agf-card-open" aria-hidden="true">Ver ficha</span>
+          </button>
+
+          <button type="button" class="agf-card"
+            style="left:720px;top:390px"
+            data-agf-person='{"name":"Pedro García López","initials":"PG","photo":"","birth":"30 de mayo de 1972","death":"","bio":"Músico y profesor. El tío divertido de las reuniones familiares.","parents":["Carmen López","Antonio García"],"partner":"","partnerStatus":""}'
+            aria-haspopup="dialog" aria-label="Ver ficha de Pedro García López">
+            <span class="agf-card-photo"><span class="agf-card-initials">PG</span></span>
+            <span class="agf-card-name">Pedro García López</span>
+            <span class="agf-card-dates">Nac. 1972</span>
+            <span class="agf-card-open" aria-hidden="true">Ver ficha</span>
+          </button>
+
+          <!-- Gen 2 -->
+          <button type="button" class="agf-card"
+            style="left:120px;top:700px"
+            data-agf-person='{"name":"Lucía Ruiz García","initials":"LR","photo":"","birth":"9 de abril de 1998","death":"","bio":"Estudiante de biología. Curiosa y gran lectora.","parents":["Laura García López","Javier Ruiz"],"partner":"","partnerStatus":""}'
+            aria-haspopup="dialog" aria-label="Ver ficha de Lucía Ruiz García">
+            <span class="agf-card-photo"><span class="agf-card-initials">LR</span></span>
+            <span class="agf-card-name">Lucía Ruiz García</span>
+            <span class="agf-card-dates">Nac. 1998</span>
+            <span class="agf-card-open" aria-hidden="true">Ver ficha</span>
+          </button>
+
+          <button type="button" class="agf-card"
+            style="left:384px;top:700px"
+            data-agf-person='{"name":"Marcos Ruiz García","initials":"MR","photo":"","birth":"21 de septiembre de 2001","death":"","bio":"Apasionado del deporte y la tecnología.","parents":["Laura García López","Javier Ruiz"],"partner":"","partnerStatus":""}'
+            aria-haspopup="dialog" aria-label="Ver ficha de Marcos Ruiz García">
+            <span class="agf-card-photo"><span class="agf-card-initials">MR</span></span>
+            <span class="agf-card-name">Marcos Ruiz García</span>
+            <span class="agf-card-dates">Nac. 2001</span>
+            <span class="agf-card-open" aria-hidden="true">Ver ficha</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="agf-modal" data-agf-modal hidden>
+      <div class="agf-modal-backdrop" data-agf-close></div>
+      <div class="agf-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="agf-modal-title-1">
+        <button type="button" class="agf-modal-close" data-agf-close aria-label="Cerrar ficha">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="agf-modal-media">
+          <img data-agf-modal-photo alt="" hidden>
+          <span class="agf-modal-initials" data-agf-modal-initials aria-hidden="true"></span>
+        </div>
+        <div class="agf-modal-content">
+          <span class="agf-modal-eyebrow">Ficha familiar</span>
+          <h3 id="agf-modal-title-1" data-agf-modal-name></h3>
+          <div class="agf-modal-dates" data-agf-modal-dates></div>
+          <div class="agf-modal-relations" data-agf-modal-relations></div>
+          <p class="agf-modal-bio" data-agf-modal-bio></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="agf-demo-footer">
+    <p>Demo estática generada a partir del proyecto <strong>ÁrbolFamiliar</strong> (plugin «Árbol Genealógico Fácil»). Los datos mostrados son ficticios.</p>
+  </footer>
+
+  <script src="./assets/js/arbol-genealogico.js"></script>
+</body>
+</html>
