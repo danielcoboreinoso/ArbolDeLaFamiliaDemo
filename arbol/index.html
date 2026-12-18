@@ -7,6 +7,10 @@
   <meta name="description" content="Árbol genealógico familiar interactivo.">
   <link rel="stylesheet" href="../assets/css/site-skin.css">
   <link rel="stylesheet" href="../assets/css/arbol-genealogico.css">
+  <link rel="stylesheet" href="../assets/css/entrada.css">
+  <script>
+    try { if (sessionStorage.getItem('arbolfamiliar_gate_access') !== 'ok') { document.documentElement.classList.add('gate-locked'); } } catch (error) { document.documentElement.classList.add('gate-locked'); }
+  </script>
   <style>
     body { margin: 0; }
     .agf-site-header { max-width: 1100px; margin: 0 auto; padding: 20px 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -49,7 +53,25 @@
 							<span class="agf-print-text">Imprimir / PDF</span>
 						</button>
 					</div>
-					<span class="agf-hint">Arrastra para moverte · Ctrl + rueda para zoom</span>
+					<div class="agf-toolbar-end">
+						<span class="agf-hint">Arrastra para moverte · Ctrl + rueda para zoom</span>
+						<button type="button" class="agf-tool agf-music" data-agf-music
+							data-agf-audio="../assets/audio/02-La-Petite-Fille-De-La-Mer.mp3"
+							aria-pressed="false" aria-label="Activar música de fondo" title="Activar música de fondo">
+							<svg class="agf-music-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M9 18V5l12-2v13"/>
+								<circle cx="6" cy="18" r="3"/>
+								<circle cx="18" cy="16" r="3"/>
+								<path d="M3 3l18 18"/>
+							</svg>
+							<svg class="agf-music-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M9 18V5l12-2v13"/>
+								<circle cx="6" cy="18" r="3"/>
+								<circle cx="18" cy="16" r="3"/>
+								<path d="M21 7a5 5 0 0 1 0 6"/>
+							</svg>
+						</button>
+					</div>
 				</div>
 
 				<div class="agf-viewport" data-agf-viewport>
@@ -356,5 +378,6 @@
   </footer>
 
   <script src="../assets/js/arbol-genealogico.js"></script>
+  <script src="../assets/js/entrada.js"></script>
 </body>
 </html>

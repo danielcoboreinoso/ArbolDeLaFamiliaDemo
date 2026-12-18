@@ -1,0 +1,146 @@
+/*
+ * Static password gate for the GitHub Pages demo: PHP is not available here,
+ * so the check runs in the browser and the choice is kept in session storage.
+ * The inline script in each page adds .gate-locked before the first paint.
+ */
+html.gate-locked body > *:not(.gate-overlay):not(.gate-exit) {
+	visibility: hidden;
+}
+
+body.gate-no-scroll {
+	overflow: hidden;
+}
+
+.gate-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow-y: auto;
+	padding: 24px;
+	background: #f6f3ef;
+	color: #2f3a35;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.gate-overlay[hidden],
+.gate-exit[hidden] {
+	display: none;
+}
+
+.gate-card {
+	width: 100%;
+	max-width: 32rem;
+	padding: 40px;
+	text-align: center;
+	background: #ece8e1;
+	border: 1px solid #d9d2c7;
+	border-radius: 10px;
+}
+
+.gate-kicker {
+	margin: 0 0 20px;
+	color: #4f6659;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.gate-title {
+	margin: 0 0 20px;
+	color: #2f5f45;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: clamp(1.8rem, 5vw, 2.4rem);
+	line-height: 1.1;
+}
+
+.gate-intro {
+	margin: 0 0 32px;
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.gate-error {
+	margin: 0 0 24px;
+	padding: 16px;
+	border: 1px solid #b08d57;
+	border-radius: 10px;
+	color: #7a3b2e;
+}
+
+.gate-error[hidden] {
+	display: none;
+}
+
+.gate-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	text-align: left;
+}
+
+.gate-label {
+	color: #2f3a35;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.gate-input {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid #2f3a35;
+	border-radius: 4px;
+	background: #ffffff;
+	color: #2f3a35;
+	font: inherit;
+}
+
+.gate-input:hover {
+	border-color: #2f5f45;
+}
+
+.gate-submit,
+.gate-exit-button {
+	padding: 12px 20px;
+	border: 1px solid #2f3a35;
+	border-radius: 9999px;
+	background: #2f3a35;
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.gate-submit:hover,
+.gate-exit-button:hover {
+	background: #2f5f45;
+	border-color: #2f5f45;
+}
+
+.gate-exit {
+	position: fixed;
+	left: 24px;
+	bottom: 24px;
+	z-index: 999;
+	margin: 0;
+}
+
+.gate-exit-button {
+	background: #f6f3ef;
+	color: #2f3a35;
+}
+
+@media (max-width: 700px) {
+	.gate-card {
+		padding: 28px 20px;
+	}
+
+	.gate-exit {
+		left: 16px;
+		bottom: 16px;
+	}
+}

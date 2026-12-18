@@ -8,10 +8,11 @@ Versión estática del proyecto **ArbolFamiliar** (WordPress + plugin «Árbol G
 - `arbol/index.html`: árbol genealógico interactivo con los 18 miembros reales, relaciones y fotos.
 - `historia/index.html`: página de historia familiar.
 - `assets/css/`: estilos originales del plugin (`site-skin.css`, `arbol-genealogico.css`).
-- `assets/js/`: JavaScript original del árbol (`arbol-genealogico.js`).
+- `assets/js/`: JavaScript del árbol (`arbol-genealogico.js`) y de la pantalla de entrada (`entrada.js`).
+- `assets/css/entrada.css` y `assets/js/entrada.js`: pantalla de contraseña (`demo`) con botón «Salir».
+- `assets/audio/02-La-Petite-Fille-De-La-Mer.mp3`: música de fondo del árbol.
 - `assets/images/`: fotos de los miembros y portada (locales, sin dependencia de WordPress).
-- `CNAME`: dominio personalizado.
 
 ## Publicación
 
-Publicar la rama `main` en GitHub Pages (raíz del repositorio). El sitio está preparado para funcionar en la raíz del dominio configurado en `CNAME`.
+Publicar la rama `main` en GitHub Pages (raíz del repositorio). El sitio se sirve en `https://danielcoboreinoso.github.io/ArbolDeLaFamiliaDemo/`.

@@ -6,6 +6,10 @@
   <title>ArbolFamiliar</title>
   <meta name="description" content="Explora nuestra historia familiar.">
   <link rel="stylesheet" href="./assets/css/site-skin.css">
+  <link rel="stylesheet" href="./assets/css/entrada.css">
+  <script>
+    try { if (sessionStorage.getItem('arbolfamiliar_gate_access') !== 'ok') { document.documentElement.classList.add('gate-locked'); } } catch (error) { document.documentElement.classList.add('gate-locked'); }
+  </script>
   <style>
     body { margin: 0; background: #f6f3ef; color: #2f3a35; font-family: Georgia, "Times New Roman", serif; }
     .site-header { max-width: 1100px; margin: 0 auto; padding: 24px 24px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -96,5 +100,7 @@
   <footer class="site-footer">
     <p>ArbolFamiliar</p>
   </footer>
+
+  <script src="./assets/js/entrada.js"></script>
 </body>
 </html>
